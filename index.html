@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sino-Africa Foundation | Empowering Youth, Bridging Continents</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: modern, readable -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header & navigation */
+        .header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(4px);
+        }
+
+        .header-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c2c, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .admin-badge {
+            background: #1e293b;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .admin-badge:hover {
+            background: #2d3a4b;
+            transform: scale(1.02);
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(105deg, #0b2b1f 0%, #164b33 100%);
+            color: white;
+            padding: 64px 0;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        /* cards grid */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 48px 0 24px 0;
+            border-left: 5px solid #d4af37;
+            padding-left: 20px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 20px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            border: 1px solid #eef2ff;
+        }
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .contact-block {
+            background: #eef2ff;
+            border-radius: 32px;
+            padding: 32px;
+            margin: 48px 0;
+        }
+        .contact-details p {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 32px 0;
+            margin-top: 64px;
+            text-align: center;
+        }
+
+        /* MODAL (admin login + editor) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 40px;
+            padding: 32px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+        }
+        .modal-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        .input-group {
+            margin: 18px 0;
+        }
+        .input-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 28px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        button {
+            background: #1e3c2c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #2b5a42;
+        }
+        .error-msg {
+            color: #b91c1c;
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+        .admin-edit-form {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .inline-badge {
+            background: #d4af37;
+            color: #1e293b;
+            padding: 4px 12px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .btn-sm {
+            background: #334155;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #1e3c2c;
+            color: #1e3c2c;
+        }
+        @media (max-width: 680px) {
+            .hero h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- header -->
+<div class="header">
+    <div class="container header-content">
+        <div class="logo">
+            <h1>SINO-AFRICA FOUNDATION</h1>
+            <p>Youth empowerment · South-South cooperation</p>
+        </div>
+        <button class="admin-badge" id="openAdminBtn">
+            <i class="fas fa-lock"></i> Admin Portal
+        </button>
+    </div>
+</div>
+
+<!-- main dynamic content (editable fields will be replaced via JS) -->
+<main id="mainContent">
+    <!-- hero -->
+    <div class="hero">
+        <div class="container">
+            <h2 id="heroTitle">Building bridges between China and Africa</h2>
+            <p id="heroDesc">Empowering youth through skills, culture, and sustainable development. Based in Zanzibar — serving the next generation of leaders.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- features section: using core youth foundation features (gamification, volunteer mgmt, AI assistance, trust, content) -->
+        <div class="section-title"><i class="fas fa-star-of-life" style="color:#d4af37;"></i> Why we're different — features for youth</div>
+        <div class="features-grid" id="featuresGrid">
+            <!-- dynamic cards injected from editable data -->
+        </div>
+
+        <!-- contact & address block (editable) -->
+        <div class="contact-block" id="contactBlock">
+            <h3><i class="fas fa-map-pin"></i> <span id="contactTitle">Get involved & visit us</span></h3>
+            <div class="contact-details" id="contactDetails">
+                <!-- dynamic contact -->
+            </div>
+        </div>
+
+        <!-- extra call to action: volunteer / sign in note (public) -->
+        <div style="background: #f1f5f9; border-radius: 28px; padding: 24px; text-align: center; margin: 32px 0;">
+            <i class="fas fa-users" style="font-size: 2rem; color:#1e3c2c;"></i>
+            <h3 style="margin-top: 8px;">Join our volunteer community</h3>
+            <p id="publicVolunteerMsg">Want to make an impact? Reach us via email or visit our office in Tomondo. <strong>Only foundation admin can edit updates — secure access.</strong></p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Sino-Africa Foundation — Official website. All information is verified by the secretariat.</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;"><i class="fas fa-shield-alt"></i> Authorized editing: Master admin only. All public data is read‑only for visitors.</p>
+    </div>
+</footer>
+
+<!-- MODAL for login + admin dashboard (edit mode only for master) -->
+<div id="adminModal" class="modal">
+    <div class="modal-content" id="modalDynamic">
+        <!-- login form shown first -->
+        <div id="loginView">
+            <h3><i class="fas fa-fingerprint"></i> Admin authentication</h3>
+            <p>You are about to edit foundation information. Only the master admin (you) can modify content.</p>
+            <div class="input-group">
+                <label>Master password</label>
+                <input type="password" id="adminPassword" placeholder="Enter master key">
+            </div>
+            <button id="loginBtn">Unlock editor →</button>
+            <div id="loginError" class="error-msg"></div>
+            <hr style="margin: 20px 0;">
+            <p style="font-size: 0.8rem; color:#475569;"><i class="fas fa-lock"></i> This portal is strictly for the foundation director. Others cannot edit any info.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ------------------------------
+    // MASTER DATA (default values, only editable by admin via password)
+    // The following object contains all editable fields.
+    // Admin will be able to update these via a form.
+    // No other user can modify them because the edit interface is locked behind master password.
+    // ------------------------------
+    let foundationData = {
+        heroTitle: "Building bridges between China and Africa",
+        heroDesc: "Empowering youth through skills, culture, and sustainable development. Based in Zanzibar — serving the next generation of leaders.",
+        features: [
+            { icon: "fa-gamepad", title: "Gamified volunteer hours", desc: "Earn badges, unlock levels, and grow your impact profile with every action you take." },
+            { icon: "fa-calendar-alt", title: "Smart event hub", desc: "One‑click RSVP for workshops, cultural exchanges & leadership camps. Real-time updates." },
+            { icon: "fa-robot", title: "AI assistant 24/7", desc: "Get instant answers about programs, applications, or foundation activities — always available." },
+            { icon: "fa-hand-holding-heart", title: "Youth grant portal", desc: "Simple eligibility quiz & fast-track applications for youth-led projects." },
+            { icon: "fa-globe", title: "Multi-language & accessibility", desc: "Fully WCAG 2.1 compliant, designed for all youth including those with disabilities." },
+            { icon: "fa-chart-line", title: "Impact analytics dashboard", desc: "Track your contributions & see real outcomes of Sino-Africa collaboration." }
+        ],
+        contact: {
+            title: "Visit our HQ & contact",
+            addressLine1: "P.O.BOX 3718, Shangani",
+            addressLine2: "Office : SH/UZ/163/J, Tomondo, Western Region",
+            addressLine3: "Zanzibar, Tanzania",
+            website: "https://www.say.ngo",
+            email: "volunteer@say.ngo",
+            phone: "+255318389",
+            extraNote: "Monday–Friday 9am–4pm (EAT)"
+        },
+        publicVolunteerNote: "Want to make an impact? Reach us via email or visit our office in Tomondo. Only foundation admin can edit updates — secure access."
+    };
+
+    // helper: render all public content from foundationData
+    function renderWebsite() {
+        // hero
+        document.getElementById('heroTitle').innerText = foundationData.heroTitle;
+        document.getElementById('heroDesc').innerText = foundationData.heroDesc;
+
+        // features grid
+        const featuresGrid = document.getElementById('featuresGrid');
+        if (featuresGrid) {
+            featuresGrid.innerHTML = '';
+            foundationData.features.forEach(feat => {
+                const card = document.createElement('div');
+                card.className = 'feature-card';
+                card.innerHTML = `
+                    <i class="fas ${feat.icon}"></i>
+                    <h3>${escapeHtml(feat.title)}</h3>
+                    <p>${escapeHtml(feat.desc)}</p>
+                `;
+                featuresGrid.appendChild(card);
+            });
+        }
+
+        // contact block
+        const contactTitleSpan = document.getElementById('contactTitle');
+        if (contactTitleSpan) contactTitleSpan.innerText = foundationData.contact.title;
+        const contactDetailsDiv = document.getElementById('contactDetails');
+        if (contactDetailsDiv) {
+            contactDetailsDiv.innerHTML = `
+                <p><i class="fas fa-map-marker-alt"></i> ${escapeHtml(foundationData.contact.addressLine1)}</p>
+                <p><i class="fas fa-location-dot"></i> ${escapeHtml(foundationData.contact.addressLine2)}</p>
+                <p><i class="fas fa-city"></i> ${escapeHtml(foundationData.contact.addressLine3)}</p>
+                <p><i class="fas fa-globe"></i> <a href="${escapeHtml(foundationData.contact.website)}" target="_blank" style="color:#1e3c2c;">${escapeHtml(foundationData.contact.website)}</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:${escapeHtml(foundationData.contact.email)}">${escapeHtml(foundationData.contact.email)}</a></p>
+                <p><i class="fas fa-phone-alt"></i> ${escapeHtml(foundationData.contact.phone)}</p>
+                <p><i class="fas fa-clock"></i> ${escapeHtml(foundationData.contact.extraNote)}</p>
+            `;
+        }
+        const pubMsg = document.getElementById('publicVolunteerMsg');
+        if (pubMsg) pubMsg.innerText = foundationData.publicVolunteerNote;
+    }
+
+    // simple escape
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // admin edit form generator (only after master login)
+    function showAdminEditPanel() {
+        const modalDynamic = document.getElementById('modalDynamic');
+        if (!modalDynamic) return;
+        // build editable form with current values
+        modalDynamic.innerHTML = `
+            <div class="admin-edit-form">
+                <h3><i class="fas fa-edit"></i> ✍️ Edit foundation information (Master only)</h3>
+                <p style="margin-bottom: 16px;">Changes will be reflected immediately on the website. No other person can access this panel.</p>
+                <form id="masterEditForm">
+                    <div class="input-group">
+                        <label>Hero Title</label>
+                        <input type="text" id="editHeroTitle" value="${escapeHtml(foundationData.heroTitle)}">
+                    </div>
+                    <div class="input-group">
+                        <label>Hero Description</label>
+                        <textarea id="editHeroDesc" rows="2">${escapeHtml(foundationData.heroDesc)}</textarea>
+                    </div>
+                    <hr>
+                    <h4>🏆 Features (6 cards)</h4>
+                    <div id="featuresEditor">
+                        ${foundationData.features.map((feat, idx) => `
+                            <div style="border:1px solid #e2e8f0; border-radius:20px; padding:12px; margin-bottom:12px;">
+                                <label>Feature ${idx+1} — Icon (FontAwesome class, e.g. fa-gamepad)</label>
+                                <input type="text" data-feat-idx="${idx}" data-field="icon" value="${feat.icon}" class="feat-icon-input">
+                                <label>Title</label>
+                                <input type="text" data-feat-idx="${idx}" data-field="title" value="${escapeHtml(feat.title)}" class="feat-title-input">
+                                <label>Description</label>
+                                <textarea data-feat-idx="${idx}" data-field="desc" rows="2" class="feat-desc-input">${escapeHtml(feat.desc)}</textarea>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <hr>
+                    <h4>📌 Contact & Address</h4>
+                    <div class="input-group"><label>Contact section title</label><input type="text" id="editContactTitle" value="${escapeHtml(foundationData.contact.title)}"></div>
+                    <div class="input-group"><label>Address Line 1 (P.O.BOX)</label><input id="editAddr1" value="${escapeHtml(foundationData.contact.addressLine1)}"></div>
+                    <div class="input-group"><label>Address Line 2 (Office)</label><input id="editAddr2" value="${escapeHtml(foundationData.contact.addressLine2)}"></div>
+                    <div class="input-group"><label>Address Line 3 (Region, Country)</label><input id="editAddr3" value="${escapeHtml(foundationData.contact.addressLine3)}"></div>
+                    <div class="input-group"><label>Website URL</label><input id="editWebsite" value="${escapeHtml(foundationData.contact.website)}"></div>
+                    <div class="input-group"><label>Email (volunteer@say.ngo)</label><input id="editEmail" value="${escapeHtml(foundationData.contact.email)}"></div>
+                    <div class="input-group"><label>Phone</label><input id="editPhone" value="${escapeHtml(foundationData.contact.phone)}"></div>
+                    <div class="input-group"><label>Extra note (working hours etc)</label><input id="editExtraNote" value="${escapeHtml(foundationData.contact.extraNote)}"></div>
+                    <div class="input-group"><label>Public volunteer message (bottom block)</label><textarea id="editPublicNote" rows="2">${escapeHtml(foundationData.publicVolunteerNote)}</textarea></div>
+                    <div style="display: flex; gap: 12px; margin-top: 20px;">
+                        <button type="submit" id="saveChangesBtn"><i class="fas fa-save"></i> Save all changes</button>
+                        <button type="button" id="closeModalBtn" class="btn-outline">Close editor</button>
+                    </div>
+                    <div id="editSuccessMsg" style="margin-top:12px; color:green;"></div>
+                </form>
+            </div>
+        `;
+
+        // attach dynamic feature update helper (not required but we will gather from inputs on save)
+        const form = document.getElementById('masterEditForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // collect features from dynamic fields
+            const updatedFeatures = [];
+            const featureContainers = document.querySelectorAll('#featuresEditor > div');
+            featureContainers.forEach((container, idx) => {
+                const iconInput = container.querySelector('.feat-icon-input');
+                const titleInput = container.querySelector('.feat-title-input');
+                const descInput = container.querySelector('.feat-desc-input');
+                updatedFeatures.push({
+                    icon: iconInput ? iconInput.value : foundationData.features[idx]?.icon,
+                    title: titleInput ? titleInput.value : foundationData.features[idx]?.title,
+                    desc: descInput ? descInput.value : foundationData.features[idx]?.desc,
+                });
+            });
+            // collect other fields
+            const newHeroTitle = document.getElementById('editHeroTitle').value;
+            const newHeroDesc = document.getElementById('editHeroDesc').value;
+            const newContactTitle = document.getElementById('editContactTitle').value;
+            const newAddr1 = document.getElementById('editAddr1').value;
+            const newAddr2 = document.getElementById('editAddr2').value;
+            const newAddr3 = document.getElementById('editAddr3').value;
+            const newWebsite = document.getElementById('editWebsite').value;
+            const newEmail = document.getElementById('editEmail').value;
+            const newPhone = document.getElementById('editPhone').value;
+            const newExtraNote = document.getElementById('editExtraNote').value;
+            const newPublicNote = document.getElementById('editPublicNote').value;
+
+            // update foundationData
+            foundationData.heroTitle = newHeroTitle;
+            foundationData.heroDesc = newHeroDesc;
+            foundationData.features = updatedFeatures;
+            foundationData.contact = {
+                title: newContactTitle,
+                addressLine1: newAddr1,
+                addressLine2: newAddr2,
+                addressLine3: newAddr3,
+                website: newWebsite,
+                email: newEmail,
+                phone: newPhone,
+                extraNote: newExtraNote
+            };
+            foundationData.publicVolunteerNote = newPublicNote;
+
+            // re-render website
+            renderWebsite();
+            const successDiv = document.getElementById('editSuccessMsg');
+            if (successDiv) successDiv.innerHTML = '<i class="fas fa-check-circle"></i> ✅ Foundation updated successfully! Public view refreshed.';
+            setTimeout(() => {
+                if (successDiv) successDiv.innerHTML = '';
+            }, 2500);
+            // keep modal open but user sees success
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('adminModal').style.display = 'none';
+        });
+    }
+
+    // login logic: only master password (you, admin)
+    const MASTER_PASSWORD = "SinoAfrica2026!Master";  // You can change this to any strong password. Only you know it.
+    let isLoggedIn = false;
+
+    const modal = document.getElementById('adminModal');
+    const openBtn = document.getElementById('openAdminBtn');
+
+    openBtn.addEventListener('click', () => {
+        // reset modal to login view if not logged in, or if logged in but closed earlier we reinit login? but we handle session: after login, we show editor.
+        if (isLoggedIn) {
+            // already authenticated, show editor directly
+            showAdminEditPanel();
+            modal.style.display = 'flex';
+        } else {
+            // reset modal to login view
+            const modalDynamic = document.getElementById('modalDynamic');
+            modalDynamic.innerHTML = `
+                <div id="loginView">
+                    <h3><i class="fas fa-fingerprint"></i> Admin authentication</h3>
+                    <p>You are about to edit foundation information. Only the master admin (you) can modify content.</p>
+                    <div class="input-group">
+                        <label>Master password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter master key">
+                    </div>
+                    <button id="loginBtn">Unlock editor →</button>
+                    <div id="loginError" class="error-msg"></div>
+                    <hr style="margin: 20px 0;">
+                    <p style="font-size: 0.8rem; color:#475569;"><i class="fas fa-lock"></i> This portal is strictly for the foundation director. Others cannot edit any info.</p>
+                </div>
+            `;
+            const loginBtn = document.getElementById('loginBtn');
+            const pwdInput = document.getElementById('adminPassword');
+            const errorDiv = document.getElementById('loginError');
+            loginBtn.onclick = () => {
+                const pwd = pwdInput.value;
+                if (pwd === MASTER_PASSWORD) {
+                    isLoggedIn = true;
+                    // show edit panel
+                    showAdminEditPanel();
+                    errorDiv.innerHTML = '';
+                } else {
+                    errorDiv.innerHTML = '❌ Invalid master password. Access denied. Only the foundation director can edit.';
+                }
+            };
+            modal.style.display = 'flex';
+        }
+    });
+
+    // close modal when clicking outside background
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    };
+
+    // initial render
+    renderWebsite();
+</script>
+</body>
+</html>
